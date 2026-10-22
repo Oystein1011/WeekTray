@@ -1,0 +1,22 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Release packages
+Release/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+# Local installed app
+App/
