@@ -31,17 +31,17 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; Uncomment the following line to use a 64-bit installer.
 ;SetupArchitecture=x64
 DisableProgramGroupPage=yes
-LicenseFile=C:\WeekTray\LICENSE
+LicenseFile={#SourcePath}\LICENSE
 ; Remove the following line to run in administrative install mode (install for all users).
 PrivilegesRequired=lowest
 CloseApplications=yes
 RestartApplications=no
-OutputDir=C:\WeekTray\Release
+OutputDir={#SourcePath}\Release
 OutputBaseFilename=WeekTray-Setup-v0.2.0
-SetupIconFile=C:\WeekTray\weektray.ico
+SetupIconFile={#SourcePath}\weektray.ico
 SolidCompression=yes
 WizardStyle=modern dynamic
-InfoAfterFile=C:\WeekTray\INSTALL_INFO.txt
+InfoAfterFile={#SourcePath}\INSTALL_INFO.txt
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -50,8 +50,9 @@ Name: "norwegian"; MessagesFile: "compiler:Languages\Norwegian.isl"
 Name: "swedish"; MessagesFile: "compiler:Languages\Swedish.isl"
 
 [Files]
-Source: "C:\WeekTray\dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "C:\WeekTray\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourcePath}\dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourcePath}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files.
 
 [Tasks]
