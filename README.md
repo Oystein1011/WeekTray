@@ -68,6 +68,26 @@ WeekTray is written in Python using PySide6 and packaged as a standalone Windows
 
 The Windows installer is built using Inno Setup.
 
+### Automated builds
+
+WeekTray uses GitHub Actions to automatically build the Windows executable and installer.
+
+The build workflow is publicly available in [.github/workflows/build.yml](.github/workflows/build.yml).
+
+Build artifacts can be inspected under [GitHub Actions](https://github.com/Oystein1011/WeekTray/actions).
+
+Official releases are published on the [GitHub Releases](https://github.com/Oystein1011/WeekTray/releases) page.
+
+## Security, Privacy and Code Signing
+
+- [Security Policy](SECURITY.md) – Information about reporting security vulnerabilities privately.
+- [Privacy Policy](PRIVACY.md) – Details about WeekTray's local operation and data handling.
+- [Code Signing Policy](CODE_SIGNING_POLICY.md) – Build integrity, release responsibilities and planned digital signing.
+
+WeekTray does not collect personal information, use telemetry, or communicate with external services.
+
+WeekTray is currently distributed without a digital signature. The project intends to apply for code signing through SignPath Foundation.
+
 ## Version
 
 Current release: **v0.2.0**
