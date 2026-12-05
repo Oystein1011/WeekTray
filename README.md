@@ -45,9 +45,10 @@ WeekTray is written in Python using PySide6 and packaged as a standalone Windows
 
 Current release: **v0.1**
 
-## Copyright
+## License
 
-WeekTray © 2026 Øystein Kvisler  
-All rights reserved.
+WeekTray is released under the MIT License.
 
-This software is intended for personal use. Copying or redistribution requires permission from the copyright holder.
+Copyright (c) 2026 Øystein Kvisler.
+
+See the [LICENSE](LICENSE) file for the full license terms.
