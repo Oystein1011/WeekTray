@@ -62,6 +62,14 @@ Because WeekTray is currently distributed without a digital code-signing certifi
 
 Only download WeekTray from the official GitHub repository.
 
+### Planned Code Signing
+
+WeekTray has been prepared for an application to the SignPath Foundation free code signing program.
+
+The project is currently distributed without a digital signature. If approved by SignPath Foundation, future releases are intended to be digitally signed through the automated build and release process.
+
+Code signing will help users verify the publisher and integrity of downloaded software.
+
 ## Development
 
 WeekTray is written in Python using PySide6 and packaged as a standalone Windows executable with PyInstaller.
