@@ -1,0 +1,25 @@
+WeekTray – Post-Installation Information
+
+WeekTray displays the current ISO week number in the Windows system tray, next to the clock.
+
+IMPORTANT: MAKE THE WEEK NUMBER VISIBLE
+
+Windows may initially place WeekTray among the hidden system tray icons (^).
+
+To make the week number visible:
+
+1. Open Windows Settings.
+2. Go to Personalization → Taskbar.
+3. Expand Other system tray icons.
+4. Enable WeekTray.
+
+Alternatively, drag the WeekTray icon from the hidden icons menu to the taskbar next to the clock.
+
+Windows will normally remember your preference.
+
+AUTOMATIC STARTUP
+
+If you enabled automatic startup during installation, WeekTray will start automatically when you sign in to Windows.
+
+WeekTray © 2026 Øystein Kvisler
+MIT License

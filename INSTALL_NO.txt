@@ -1,0 +1,25 @@
+WeekTray – Informasjon etter installasjon
+
+WeekTray viser gjeldende ISO-ukenummer i systemstatusfeltet ved Windows-klokken.
+
+VIKTIG: GJØR UKENUMMERET SYNLIG
+
+Windows kan plassere WeekTray blant de skjulte systemikonene (opptrekkspilen ^).
+
+Slik gjør du ukenummeret synlig:
+
+1. Åpne Innstillinger i Windows.
+2. Gå til Personalisering → Oppgavelinje.
+3. Utvid Andre systemstatusfeltikoner.
+4. Aktiver WeekTray.
+
+Du kan også dra WeekTray-ikonet fra opptrekkspilen og ned ved siden av klokken.
+
+Windows vil normalt huske innstillingen.
+
+AUTOMATISK OPPSTART
+
+Hvis du valgte automatisk oppstart under installasjonen, starter WeekTray når du logger inn i Windows.
+
+WeekTray © 2026 Øystein Kvisler
+MIT License

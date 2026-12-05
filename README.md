@@ -10,40 +10,67 @@ WeekTray was created as a simple solution for having the current week number vis
 - Automatically updates when the week changes
 - Tooltip shows the current weekday and date
 - Simple tray menu with the current week number and exit option
-- Can start automatically with Windows
-- Standalone Windows executable – Python is not required
+- Optional automatic startup with Windows
+- Standalone Windows application – Python is not required
+- Easy installation and uninstallation
 
 ## Installation
 
-1. Download the latest release.
-2. Extract `WeekTray.exe` to a permanent location, for example:
+1. Download `WeekTray-Setup-v0.2.0.exe` from the [GitHub Releases](https://github.com/Oystein1011/WeekTray/releases) page.
+2. Run the installer.
+3. Follow the installation wizard.
+4. Choose whether WeekTray should start automatically with Windows.
+5. Finish the installation.
 
-   `C:\WeekTray\WeekTray.exe`
+WeekTray will launch after installation if the launch option is selected.
 
-3. Run `WeekTray.exe`.
+No administrator privileges or Python installation are required.
 
-If Windows places the week number under the hidden tray icons (`^`), enable WeekTray under:
+### Show WeekTray next to the clock
 
-**Settings → Personalization → Taskbar → Other system tray icons**
+Windows may initially place WeekTray among the hidden system tray icons (`^`).
 
-## Start with Windows
+To keep the week number visible:
 
-1. Press `Win + R`.
-2. Enter:
+1. Open **Windows Settings → Personalization → Taskbar**.
+2. Expand **Other system tray icons**.
+3. Enable **WeekTray**.
 
-   `shell:startup`
+Alternatively, drag the WeekTray icon from the hidden icons menu to the taskbar next to the clock.
 
-3. Create a shortcut to `WeekTray.exe` in the folder that opens.
+Windows will normally remember your preference.
 
-WeekTray will then start automatically when you sign in to Windows.
+The installer also includes installation guidance in Norwegian and English.
+
+## Automatic startup
+
+During installation, you can enable **Start WeekTray automatically with Windows**.
+
+When enabled, WeekTray starts automatically when you sign in to Windows.
+
+## Uninstallation
+
+WeekTray can be removed through:
+
+**Windows Settings → Apps → Installed apps → WeekTray → Uninstall**
+
+The uninstaller removes the installed application files and its automatic startup registry entry.
+
+## Windows SmartScreen
+
+Because WeekTray is currently distributed without a digital code-signing certificate, Windows SmartScreen may display a warning when launching the installer.
+
+Only download WeekTray from the official GitHub repository.
 
 ## Development
 
 WeekTray is written in Python using PySide6 and packaged as a standalone Windows executable with PyInstaller.
 
+The Windows installer is built using Inno Setup.
+
 ## Version
 
-Current release: **v0.1**
+Current release: **v0.2.0**
 
 ## License
 

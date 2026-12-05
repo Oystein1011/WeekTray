@@ -1,0 +1,36 @@
+WEEKTRAY – INFORMASJON / INFORMATION
+
+NORSK
+----------------------------------------
+
+Windows kan plassere WeekTray blant skjulte
+systemikoner under opptrekkspilen (^).
+
+For å vise ukenummeret ved klokken:
+
+1. Åpne Innstillinger.
+2. Velg Personalisering → Oppgavelinje.
+3. Åpne Andre systemstatusfeltikoner.
+4. Aktiver WeekTray.
+
+Du kan også dra ikonet ned ved klokken.
+
+Windows husker normalt plasseringen.
+
+
+ENGLISH
+----------------------------------------
+
+Windows may place WeekTray among the hidden
+system tray icons (^).
+
+To show the week number next to the clock:
+
+1. Open Windows Settings.
+2. Select Personalization → Taskbar.
+3. Open Other system tray icons.
+4. Enable WeekTray.
+
+You can also drag the icon next to the clock.
+
+Windows will normally remember its position.
