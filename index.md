@@ -4,8 +4,6 @@ title: WeekTray – ISO Week Number in Windows System Tray
 description: Free and open-source Windows utility that displays the current ISO week number next to the clock. The Windows application has no telemetry, tracking or ads. Website analytics is optional and consent-based.
 ---
 
-# WeekTray
-
 **WeekTray** is a free, lightweight and open-source Windows utility that displays the current **ISO 8601 week number** directly in the Windows system tray, next to the clock.
 
 Designed for simplicity and privacy, WeekTray makes it easy to check the current week number without opening a calendar.
