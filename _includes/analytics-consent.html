@@ -1,0 +1,233 @@
+<p id="analytics-controls">
+  <button type="button" id="analytics-settings" hidden aria-haspopup="dialog" aria-controls="analytics-consent">Privacy settings</button>
+  <a href="https://github.com/Oystein1011/WeekTray/blob/main/PRIVACY.md">Privacy policy</a>
+</p>
+
+<dialog id="analytics-consent" aria-labelledby="analytics-title" aria-describedby="analytics-description analytics-status">
+  <h2 id="analytics-title">Website analytics</h2>
+  <p id="analytics-description">
+    Optional Google Analytics helps us understand website traffic using cookies
+    and information about your device and visits. It loads only after you accept.
+    Rejecting does not affect downloads or the website. The WeekTray Windows
+    application does not track users.
+    Read our <a href="https://github.com/Oystein1011/WeekTray/blob/main/PRIVACY.md">privacy policy</a>.
+  </p>
+  <p id="analytics-status"></p>
+  <div class="analytics-actions">
+    <button type="button" id="analytics-accept">Accept analytics</button>
+    <button type="button" id="analytics-reject">Reject analytics</button>
+    <button type="button" id="analytics-close">Close settings</button>
+  </div>
+  <p>You can reopen Privacy settings at the bottom of the page at any time.
+    To withdraw consent, choose Reject analytics. Withdrawing reloads the page
+    if analytics has already been loaded.</p>
+</dialog>
+
+<noscript><p>Optional analytics is off because JavaScript is disabled.</p></noscript>
+
+<style>
+  #analytics-consent {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 520px;
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow: auto;
+    padding: 20px;
+    background: #fff;
+    color: #24292f;
+    border: 1px solid #57606a;
+    border-radius: 8px;
+    font: 16px/1.5 system-ui, sans-serif;
+  }
+  #analytics-consent::backdrop { background: rgba(0, 0, 0, .45); }
+  #analytics-consent h2 { margin: 0 0 12px; font-size: 1.25em; }
+  #analytics-consent p { margin: 0 0 16px; }
+  #analytics-consent p:last-child { margin: 16px 0 0; }
+  #analytics-consent a { color: #0550ae; text-decoration: underline; }
+  #analytics-consent .analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  #analytics-consent button, #analytics-settings {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #57606a;
+    border-radius: 6px;
+    background: #f6f8fa;
+    color: #24292f;
+    font: inherit;
+    cursor: pointer;
+  }
+  #analytics-consent button:focus-visible,
+  #analytics-consent a:focus-visible,
+  #analytics-settings:focus-visible {
+    outline: 3px solid #0550ae;
+    outline-offset: 3px;
+  }
+  #analytics-settings[hidden] { display: none; }
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const measurementId = "G-LZ5RK17EEG";
+  const storageKey = "weektray-analytics-consent";
+  const optOutParameter = "weektray-analytics";
+  const cookiePath = {{ '/' | relative_url | jsonify }};
+  const disableKey = "ga-disable-" + measurementId;
+  const banner = document.getElementById("analytics-consent");
+  const settings = document.getElementById("analytics-settings");
+  const status = document.getElementById("analytics-status");
+  let choice = null;
+  let loaded = false;
+  let analyticsScript = null;
+
+  // Fail closed, including when storage or dialog support is unavailable.
+  window[disableKey] = true;
+
+  function getChoice() {
+    try { return localStorage.getItem(storageKey); }
+    catch (error) { return null; }
+  }
+
+  function saveChoice(value) {
+    try {
+      localStorage.setItem(storageKey, value);
+      return getChoice() === value;
+    } catch (error) { return false; }
+  }
+
+  function removeAnalyticsCookies() {
+    // New cookies are namespaced and scoped to this project. Also clean up
+    // accessible default-name cookies left by the previous integration.
+    let cookies;
+    try { cookies = document.cookie; }
+    catch (error) { return; /* Cookie access can be blocked by the browser. */ }
+    const names = cookies.split(";").map(function (cookie) {
+      return cookie.trim().split("=")[0];
+    }).filter(function (name) {
+      return /^weektray_ga(?:_|$)/.test(name) || name === "_ga" ||
+        name === "_ga_LZ5RK17EEG";
+    });
+    const paths = new Set(["/", cookiePath, cookiePath.replace(/\/$/, "")]);
+    const segments = window.location.pathname.split("/");
+    for (let i = 1; i < segments.length; i += 1) {
+      const path = segments.slice(0, i).join("/") || "/";
+      paths.add(path);
+      paths.add(path + (path.endsWith("/") ? "" : "/"));
+    }
+    const hostParts = window.location.hostname.split(".");
+    const domains = [""];
+    for (let i = 0; i < hostParts.length; i += 1) {
+      const domain = hostParts.slice(i).join(".");
+      domains.push("; Domain=" + domain, "; Domain=." + domain);
+    }
+    names.forEach(function (name) {
+      paths.forEach(function (path) {
+        domains.forEach(function (domain) {
+          try {
+            document.cookie = name + "=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=" + path + domain;
+          } catch (error) { /* Continue disabling analytics if cookies are blocked. */ }
+        });
+      });
+    });
+  }
+
+  function loadAnalytics() {
+    if (loaded || choice !== "accepted") return;
+    loaded = true;
+    window[disableKey] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+      cookie_prefix: "weektray",
+      cookie_domain: window.location.hostname,
+      cookie_path: cookiePath,
+      cookie_flags: "SameSite=Lax;Secure",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    analyticsScript = document.createElement("script");
+    analyticsScript.async = true;
+    analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+    document.head.appendChild(analyticsScript);
+  }
+
+  function closeSettings() {
+    if (banner.open) banner.close();
+    settings.focus();
+  }
+
+  function showSettings() {
+    status.textContent = choice === "accepted" ? "Analytics is currently accepted." :
+      choice === "rejected" ? "Analytics is currently rejected." : "Analytics is currently off. No choice has been saved.";
+    if (!banner.open) banner.showModal();
+  }
+
+  function rejectAnalytics() {
+    choice = "rejected";
+    // Disable synchronously before unloading: removing a script alone cannot
+    // remove its event handlers. Do not send a consent-mode denial ping.
+    window[disableKey] = true;
+    window.gtag = function () {};
+    if (analyticsScript) analyticsScript.remove();
+    const saved = saveChoice(choice);
+    removeAnalyticsCookies();
+    if (loaded) {
+      // Never reload into a stale accepted preference if storage writes fail.
+      const url = new URL(window.location.href);
+      if (!saved && url.searchParams.get(optOutParameter) !== "off") {
+        url.searchParams.set(optOutParameter, "off");
+        window.location.replace(url.href);
+      } else {
+        window.location.reload();
+      }
+    } else {
+      closeSettings();
+    }
+  }
+
+  if (typeof banner.showModal !== "function") return;
+  settings.hidden = false;
+  settings.addEventListener("click", showSettings);
+  document.getElementById("analytics-close").addEventListener("click", closeSettings);
+  banner.addEventListener("cancel", function (event) {
+    event.preventDefault();
+    closeSettings();
+  });
+  banner.addEventListener("close", function () { settings.focus(); });
+  document.getElementById("analytics-accept").addEventListener("click", function () {
+    choice = "accepted";
+    saveChoice(choice);
+    const url = new URL(window.location.href);
+    if (url.searchParams.get(optOutParameter) === "off") {
+      url.searchParams.delete(optOutParameter);
+      try { window.history.replaceState(null, "", url.href); }
+      catch (error) { /* The marker still safely rejects on the next load. */ }
+    }
+    closeSettings();
+    loadAnalytics();
+  });
+  document.getElementById("analytics-reject").addEventListener("click", rejectAnalytics);
+
+  // Another tab withdrawing consent must stop this tab too. Acceptance in
+  // another tab never starts analytics here without a new page load/click.
+  window.addEventListener("storage", function (event) {
+    if ((event.key === storageKey || event.key === null) && getChoice() !== "accepted") {
+      rejectAnalytics();
+    }
+  });
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted && loaded && getChoice() !== "accepted") rejectAnalytics();
+  });
+
+  const forcedOff = new URL(window.location.href).searchParams.get(optOutParameter) === "off";
+  choice = forcedOff ? "rejected" : getChoice();
+  if (forcedOff) saveChoice("rejected");
+  if (choice === "accepted") loadAnalytics();
+  else {
+    removeAnalyticsCookies();
+    if (choice !== "rejected") showSettings();
+  }
+})();
+</script>

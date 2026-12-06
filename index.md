@@ -1,8 +1,7 @@
-
 ---
-layout: default
+layout: analytics
 title: WeekTray – ISO Week Number in Windows System Tray
-description: Free and open-source Windows utility that displays the current ISO week number next to the clock. No telemetry, tracking or ads.
+description: Free and open-source Windows utility that displays the current ISO week number next to the clock. The Windows application has no telemetry, tracking or ads. Website analytics is optional and consent-based.
 ---
 
 # WeekTray
@@ -55,9 +54,14 @@ Alternatively, drag the WeekTray icon from the hidden icons menu to the taskbar 
 
 ## Privacy and Security
 
-WeekTray does not collect personal information, use analytics, transmit data or connect to external services.
+The WeekTray Windows application does not collect personal information, use analytics, transmit data or connect to external services.
 
 The application runs locally on your Windows computer.
+
+This website offers optional Google Analytics, which loads only after you accept.
+You can reject analytics without affecting downloads, or withdraw consent through
+**Privacy settings** at the bottom of this page. See the
+[Privacy Policy](https://github.com/Oystein1011/WeekTray/blob/main/PRIVACY.md) for details.
 
 WeekTray is currently distributed without a digital code-signing certificate. Windows SmartScreen may therefore display a warning when running the installer.
 
